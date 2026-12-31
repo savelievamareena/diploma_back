@@ -5,7 +5,6 @@ import lombok.Getter;
 
 import java.time.LocalDateTime;
 
-// то, что уходит клиенту: без User целиком, иначе в JSON попадёт хэш пароля
 @Getter
 public class ChatMessageDTO {
     private final int id;

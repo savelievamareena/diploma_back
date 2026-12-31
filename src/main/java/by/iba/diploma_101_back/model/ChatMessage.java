@@ -15,12 +15,10 @@ import java.time.LocalDateTime;
 public class ChatMessage extends DataObject {
     public static final int MAX_LENGTH = 2000;
 
-    // пациент, чья это переписка с клиникой
     @ManyToOne
     @JoinColumn(name = "patientId")
     private User patient;
 
-    // автор сообщения: сам пациент или admin клиники
     @ManyToOne
     @JoinColumn(name = "senderId")
     private User sender;

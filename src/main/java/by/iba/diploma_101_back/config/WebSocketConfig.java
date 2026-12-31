@@ -21,7 +21,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         this.chatSubscriptionInterceptor = chatSubscriptionInterceptor;
     }
 
-    // адрес, по которому браузер открывает соединение: ws://localhost:8080/ws
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")
@@ -29,7 +28,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 .addInterceptors(chatHandshakeInterceptor);
     }
 
-    // /app/... клиент отправляет на сервер, /topic/... сервер рассылает подписчикам
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
         registry.setApplicationDestinationPrefixes("/app");
