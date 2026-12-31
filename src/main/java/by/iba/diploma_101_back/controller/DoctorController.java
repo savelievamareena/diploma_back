@@ -8,6 +8,7 @@ import by.iba.diploma_101_back.model.Specialization;
 import by.iba.diploma_101_back.repository.DoctorRepository;
 import by.iba.diploma_101_back.repository.SpecializationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -54,15 +55,8 @@ public class DoctorController {
         Specialization specialization = specializationRepository.findById(specializationId)
                         .orElseThrow(() -> new ResourceNotFoundException("Specialization", "id", specializationId));
 
-        doctor.setFirstName(doctorDetails.getFirstName());
-        doctor.setLastName(doctorDetails.getLastName());
-        doctor.setBio(doctorDetails.getBio());
-        doctor.setYearsOfExperience(doctorDetails.getYearsOfExperience());
-        doctor.setEducation(doctorDetails.getEducation());
-        doctor.setIsAvailable(doctorDetails.isAvailable());
-        doctor.setFee(doctorDetails.getFee());
-        doctor.setProfilePhotoLink(doctorDetails.getProfilePhotoLink());
-        doctor.setCategory(doctorDetails.getCategory());
+        BeanUtils.copyProperties(doctorDetails, doctor);
+        doctor.setAvailable(doctorDetails.isAvailable());
         doctor.setSpecialization(specialization);
 
         try {

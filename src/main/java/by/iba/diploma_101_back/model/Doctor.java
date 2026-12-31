@@ -1,12 +1,16 @@
 package by.iba.diploma_101_back.model;
 
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 
+@Setter
+@Getter
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -46,87 +50,4 @@ public class Doctor extends DataObject{
     @JoinColumn(name="specializationId", referencedColumnName="id")
     private Specialization specialization;
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getEducation() {
-        return education;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-
-    public boolean isAvailable() {
-        return available;
-    }
-
-    public float getFee() {
-        return fee;
-    }
-
-    public int getYearsOfExperience() {
-        return yearsOfExperience;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public Specialization getSpecialization() {
-        return specialization;
-    }
-
-    public String getProfilePhotoLink() {
-        return profilePhotoLink;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public void setEducation(String education) {
-        this.education = education;
-    }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public void setIsAvailable(boolean available) {
-        this.available = available;
-    }
-
-    public void setFee(float fee) {
-        this.fee = fee;
-    }
-
-    public void setYearsOfExperience(int yearsOfExperience) {
-        this.yearsOfExperience = yearsOfExperience;
-    }
-
-    public void setProfilePhotoLink(String profilePhotoLink) {
-        this.profilePhotoLink = profilePhotoLink;
-    }
-
-    public String getFullName() {
-        return this.firstName + " " + this.lastName;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
-    public void setSpecialization(Specialization specialization) {
-        this.specialization = specialization;
-    }
 }

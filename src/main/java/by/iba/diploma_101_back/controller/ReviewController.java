@@ -34,8 +34,7 @@ public class ReviewController {
 
         Review review = new Review();
 
-        review.setSender(reviewForm.getSender());
-        review.setReviewText(reviewForm.getReviewText());
+        BeanUtils.copyProperties(reviewForm, review);
 
         Optional<Doctor> doctor = doctorRepository.findById(reviewForm.getDoctorId());
         doctor.ifPresent(review::setDoctor);

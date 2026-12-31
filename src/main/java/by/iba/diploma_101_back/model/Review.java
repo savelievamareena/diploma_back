@@ -2,12 +2,14 @@ package by.iba.diploma_101_back.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -33,37 +35,4 @@ public class Review extends DataObject{
     @Column(name="createdAt")
     protected String createdAt;
 
-    public void setDoctor(Doctor doctor) {this.doctor = doctor;}
-
-    public void setReviewText(String reviewText) {
-        this.reviewText = reviewText;
-    }
-
-    public void setSender(String sender) {this.sender = sender;}
-
-    public boolean isShown() {
-        return shown;
-    }
-
-    public Doctor getDoctor() {
-        return doctor;
-    }
-
-    public String getSender() {return sender;}
-
-    public String getReviewText() {
-        return reviewText;
-    }
-
-    public String getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public void setShown(boolean shown) {
-        this.shown = shown;
-    }
 }

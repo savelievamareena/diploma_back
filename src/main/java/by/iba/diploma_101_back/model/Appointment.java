@@ -2,12 +2,14 @@ package by.iba.diploma_101_back.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
 @NoArgsConstructor
@@ -34,36 +36,4 @@ public class Appointment extends DataObject{
 
     @OneToOne(mappedBy = "appointment")
     private Report report;
-
-    public User getUser() {
-        return user;
-    }
-
-    public Schedule getSchedule() {
-        return schedule;
-    }
-
-    public Service getService() {
-        return service;
-    }
-
-    public String getBeginning() {
-        return beginning;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
-
-    public void setSchedule(Schedule schedule) {
-        this.schedule = schedule;
-    }
-
-    public void setService(Service service) {
-        this.service = service;
-    }
-
-    public void setBeginning(String beginning) {
-        this.beginning = beginning;
-    }
 }

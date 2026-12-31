@@ -1,8 +1,11 @@
 package by.iba.diploma_101_back.model;
 
+import lombok.Getter;
+
 import javax.persistence.*;
 import java.io.Serializable;
 
+@Getter
 @MappedSuperclass
 public abstract class DataObject implements Serializable {
     @Id
@@ -10,7 +13,4 @@ public abstract class DataObject implements Serializable {
     @Column(name = "id")
     protected int id;
 
-    public int getId() {
-        return id;
-    }
 }
