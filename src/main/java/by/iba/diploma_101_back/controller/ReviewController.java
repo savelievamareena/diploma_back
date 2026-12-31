@@ -8,6 +8,7 @@ import by.iba.diploma_101_back.model.Review;
 import by.iba.diploma_101_back.repository.DoctorRepository;
 import by.iba.diploma_101_back.repository.ReviewRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,6 @@ import java.util.Optional;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/api")
-@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class ReviewController {
     private final ReviewRepository reviewRepository;
     private final DoctorRepository doctorRepository;

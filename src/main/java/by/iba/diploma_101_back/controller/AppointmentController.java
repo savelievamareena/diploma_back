@@ -18,7 +18,6 @@ import java.util.Optional;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class AppointmentController {
     private final AppointmentRepository appointmentRepository;
     private final UserRepository userRepository;

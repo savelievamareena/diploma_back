@@ -2,6 +2,7 @@ package by.iba.diploma_101_back.controller;
 
 import by.iba.diploma_101_back.DTO.ChatMessageDTO;
 import by.iba.diploma_101_back.model.User;
+import by.iba.diploma_101_back.service.AuthService;
 import by.iba.diploma_101_back.service.ChatService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -10,19 +11,18 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.stream.Collectors;
 
-// история переписки обычными HTTP-запросами: при открытии чата и после обрыва соединения
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class ChatHistoryController {
+    private final AuthService authService;
     private final ChatService chatService;
 
     @GetMapping("/chat/{patientId}")
     public ResponseEntity<?> getChat(@PathVariable(value = "patientId") int patientId,
                                      @CookieValue(name = "userId", required = false) String userId,
                                      @CookieValue(name = "authKey", required = false) String authKey) {
-        User user = chatService.findLoggedInUser(userId, authKey);
+        User user = authService.findLoggedInUser(userId, authKey);
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
@@ -39,7 +39,7 @@ public class ChatHistoryController {
     @GetMapping("/admin/chats")
     public ResponseEntity<?> getChats(@CookieValue(name = "userId", required = false) String userId,
                                       @CookieValue(name = "authKey", required = false) String authKey) {
-        User user = chatService.findLoggedInUser(userId, authKey);
+        User user = authService.findLoggedInUser(userId, authKey);
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }

@@ -22,7 +22,6 @@ import java.util.Optional;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/api")
-@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class ScheduleController {
     private static final DateTimeFormatter DB_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 

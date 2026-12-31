@@ -13,7 +13,6 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value = "/api")
-@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class DepartmentController {
     private final DepartmentRepository departmentRepository;
     private final JdbcTemplate jdbcTemplate;
