@@ -1,7 +1,7 @@
 package by.iba.diploma_101_back.config;
 
 import by.iba.diploma_101_back.model.User;
-import by.iba.diploma_101_back.service.ChatService;
+import by.iba.diploma_101_back.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.ServerHttpRequest;
@@ -23,18 +23,18 @@ public class ChatHandshakeInterceptor implements HandshakeInterceptor {
     public static final String USER_ID = "userId";
     public static final String ROLE = "role";
 
-    private final ChatService chatService;
+    private final AuthService authService;
 
     @Autowired
-    public ChatHandshakeInterceptor(ChatService chatService) {
-        this.chatService = chatService;
+    public ChatHandshakeInterceptor(AuthService authService) {
+        this.authService = authService;
     }
 
     @Override
     public boolean beforeHandshake(ServerHttpRequest request, ServerHttpResponse response,
                                    WebSocketHandler wsHandler, Map<String, Object> attributes) {
         HttpServletRequest servletRequest = ((ServletServerHttpRequest) request).getServletRequest();
-        User user = chatService.findLoggedInUser(cookieValue(servletRequest, "userId"),
+        User user = authService.findLoggedInUser(cookieValue(servletRequest, "userId"),
                 cookieValue(servletRequest, "authKey"));
 
         if (user == null) {

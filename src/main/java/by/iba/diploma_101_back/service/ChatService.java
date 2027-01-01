@@ -2,7 +2,6 @@ package by.iba.diploma_101_back.service;
 
 import by.iba.diploma_101_back.exception.ResourceNotFoundException;
 import by.iba.diploma_101_back.model.ChatMessage;
-import by.iba.diploma_101_back.model.User;
 import by.iba.diploma_101_back.repository.ChatMessageRepository;
 import by.iba.diploma_101_back.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
 @Service
 public class ChatService {
@@ -25,25 +23,6 @@ public class ChatService {
     public ChatService(ChatMessageRepository chatMessageRepository, UserRepository userRepository) {
         this.chatMessageRepository = chatMessageRepository;
         this.userRepository = userRepository;
-    }
-
-    // пользователь по cookies userId и authKey, которые ставит AuthController при входе;
-    // null, если cookies нет или они не подходят
-    public User findLoggedInUser(String userId, String authKey) {
-        if (userId == null || authKey == null) {
-            return null;
-        }
-        int id;
-        try {
-            id = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            return null;
-        }
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null || !Objects.equals(user.getPassword(), authKey)) {
-            return null;
-        }
-        return user;
     }
 
     // пациент видит только свою переписку с клиникой, admin видит переписку с любым пациентом
